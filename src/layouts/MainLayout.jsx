@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import Sidebar from '../components/common/Sidebar'
+import Sidebar from '../components/common/sidebar'
 import { useIsMobile } from '../lib/useIsMobile'
 import { colors } from '../theme'
 
