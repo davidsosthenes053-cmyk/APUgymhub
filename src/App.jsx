@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import ErrorBoundary from './components/common/ErrorBoundary'   
+import ErrorBoundary from './components/common/ErrorBoundary'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import ResetPassword from './pages/ResetPassword'
@@ -11,23 +11,23 @@ import Programs from './pages/Programs'
 import Announcements from './pages/Announcements'
 import Feedback from './pages/Feedback'
 import Merchandise from './pages/Merchandise'
-import HelpCenter from './pages/HelpCenter'
-import AdminDashboard from './pages/admin/AdminDashboard'
-import AdminMembers from './pages/admin/AdminMembers'
-import AdminSessions from './pages/admin/AdminSessions'
-import AdminAnnouncements from './pages/admin/AdminAnnouncements'
-import AdminMemberships from './pages/admin/AdminMemberships'
-import AdminFeedback from './pages/admin/AdminFeedback'
-import AdminMerchandise from './pages/admin/AdminMerchandise'
+import HelpCenter from './pages/Helpcenter'
+import AdminDashboard from './pages/Admin/AdminDashboard'
+import AdminMembers from './pages/Admin/AdminMembers'
+import AdminSessions from './pages/Admin/AdminSessions'
+import AdminAnnouncements from './pages/Admin/AdminAnnouncements'
+import AdminMemberships from './pages/Admin/AdminMemberships'
+import AdminFeedback from './pages/Admin/AdminFeedback'
+import AdminMerchandise from './pages/Admin/AdminMerchandise'
 import MainLayout from './layouts/MainLayout'
 import AdminLayout from './layouts/AdminLayout'
 import ProtectedRoute from './components/common/ProtectedRoute'
 import AdminRoute from './components/common/AdminRoute'
-import AdminContacts from './pages/admin/AdminContacts'
+import AdminContacts from './pages/Admin/AdminContacts'
 
 export default function App() {
   return (
-    <ErrorBoundary>                                             
+    <ErrorBoundary>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Login />} />
@@ -58,6 +58,6 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
-    </ErrorBoundary>                                            
+    </ErrorBoundary>
   )
 }
