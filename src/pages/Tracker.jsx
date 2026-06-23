@@ -212,7 +212,7 @@ function BmiCard({ bmi, bmiData, latestWeight, heightM, weightSeries, onLog, nav
           {weightSeries.length > 1 && (
             <div style={{ marginTop: 18 }}>
               <p style={{ fontSize: 12, color: '#888', fontWeight: 600, margin: '0 0 10px' }}>WEIGHT TREND</p>
-              <VBars data={weightSeries.map(w => ({ label: w.label, count: w.value }))} color={PURPLE} unit="kg" />
+              <VBars data={weightSeries.map(w => ({ label: w.label, count: w.value }))} color={ORANGE} unit="kg" />
             </div>
           )}
         </>
@@ -271,7 +271,7 @@ function StrengthSection({ logs, profileId, reload, toastMsg }) {
             {bests.map(([name, orm]) => (
               <div key={name} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', background: '#f8f8f8', borderRadius: 10 }}>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{name}</span>
-                <span style={{ fontSize: 14, fontWeight: 800, color: PURPLE }}>{orm} kg</span>
+                <span style={{ fontSize: 14, fontWeight: 800, color: ORANGE }}>{orm} kg</span>
               </div>
             ))}
           </div>
