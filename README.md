@@ -1,16 +1,65 @@
-# React + Vite
+# APU GymHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A gym management web app for the campus gym at Asia Pacific University (APU), Kuala Lumpur.
 
-Currently, two official plugins are available:
+**Live:** [ap-ugymhub.vercel.app](https://ap-ugymhub.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## The problem
 
-## React Compiler
+Running a campus gym means handling members, memberships, session bookings, announcements and merchandise. Students need an easy way to book and keep track of their training, and gym staff need one place to manage it all.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What it does
 
-## Expanding the ESLint configuration
+**For members**
+- Sign up and log in with email or Google, with password reset
+- Book gym sessions
+- Track workouts and follow training programs
+- Read gym announcements
+- Buy gym merchandise
+- Pay for memberships online through Billplz, a Malaysian payment gateway
+- Ask PowerAI, a built-in fitness assistant powered by Gemini
+- Send feedback and use the help center
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**For gym staff (admin panel)**
+- Manage members, memberships and sessions
+- Post announcements
+- Manage the merchandise catalogue
+- Review feedback and contact requests
+- See an overview of the gym on the admin dashboard
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Frontend | React 19, Vite, React Router, Framer Motion |
+| Backend | Supabase (PostgreSQL, Auth with Google OAuth, Edge Functions) |
+| Payments | Billplz (create-bill and payment callback Edge Functions) |
+| Email | Resend (SMTP) |
+| AI | Google Gemini 2.5 Flash |
+| Hosting | Vercel |
+
+## Run it locally
+
+```bash
+npm install
+# create a .env file with your own Supabase project values:
+# VITE_SUPABASE_URL=...
+# VITE_SUPABASE_ANON_KEY=...
+npm run dev
+```
+
+## Background
+
+I wrote a formal proposal for the app and pitched it to APU management, including the Enterprise and Innovation office.
+
+## Room for further development
+
+- QR code check-in at the gym entrance
+- Live gym occupancy so students can see how busy it is before they go
+- Trainer accounts with their own schedules and client lists
+- Push or email reminders for booked sessions
+- Automated tests for booking and payment flows
+
+## Author
+
+Built by David Sosthenes Nyakia: design, development and deployment.
