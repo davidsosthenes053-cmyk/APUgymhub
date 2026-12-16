@@ -17,7 +17,6 @@ APU GymHub handles the day-to-day running of a campus gym: members, memberships,
 - Workout tracker and training programs
 - Gym announcements
 - Merchandise store
-- Online membership payments through Billplz
 - PowerAI fitness assistant (Gemini)
 - Feedback form and help center
 
@@ -35,8 +34,6 @@ APU GymHub handles the day-to-day running of a campus gym: members, memberships,
 |---|---|
 | Frontend | React 19, Vite, React Router, Framer Motion |
 | Backend | Supabase (PostgreSQL, Auth with Google OAuth, Edge Functions) |
-| Payments | Billplz |
-| Email | Resend (SMTP) |
 | AI | Google Gemini 2.5 Flash |
 | Hosting | Vercel |
 
@@ -72,7 +69,7 @@ APU GymHub handles the day-to-day running of a campus gym: members, memberships,
 | `VITE_SUPABASE_URL` | Your Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Your Supabase anon (public) key |
 
-Payments and PowerAI run as Supabase Edge Functions and need these secrets set in Supabase: `BILLPLZ_SECRET_KEY`, `BILLPLZ_COLLECTION_ID`, `BILLPLZ_XSIGNATURE_KEY`, `BILLPLZ_BASE_URL` and `GEMINI_API_KEY`.
+PowerAI runs as a Supabase Edge Function and needs the `GEMINI_API_KEY` secret set in Supabase.
 
 ## Future improvements
 
@@ -80,7 +77,7 @@ Payments and PowerAI run as Supabase Edge Functions and need these secrets set i
 - Live gym occupancy
 - Trainer accounts with their own schedules and clients
 - Reminders for booked sessions
-- Automated tests for booking and payment flows
+- Automated tests for booking flows
 
 ## Author
 
