@@ -1,31 +1,33 @@
 # APU GymHub
 
-A gym management web app for the campus gym at Asia Pacific University (APU), Kuala Lumpur.
+Gym management web app for the campus gym at Asia Pacific University (APU), Kuala Lumpur.
 
-**Live:** [ap-ugymhub.vercel.app](https://ap-ugymhub.vercel.app)
+**Live demo:** [ap-ugymhub.vercel.app](https://ap-ugymhub.vercel.app)
 
-## The problem
+## Overview
 
-Running a campus gym means handling members, memberships, session bookings, announcements and merchandise. Students need an easy way to book and keep track of their training, and gym staff need one place to manage it all.
+APU GymHub handles the day-to-day running of a campus gym: members, memberships, session bookings, announcements and merchandise. Students book and track their training, and gym staff manage everything from one admin panel. The app was proposed and pitched to APU management, including the Enterprise and Innovation office.
 
-## What it does
+## Features
 
-**For members**
+### Members
+
 - Sign up and log in with email or Google, with password reset
-- Book gym sessions
-- Track workouts and follow training programs
-- Read gym announcements
-- Buy gym merchandise
-- Pay for memberships online through Billplz, a Malaysian payment gateway
-- Ask PowerAI, a built-in fitness assistant powered by Gemini
-- Send feedback and use the help center
+- Session booking
+- Workout tracker and training programs
+- Gym announcements
+- Merchandise store
+- Online membership payments through Billplz
+- PowerAI fitness assistant (Gemini)
+- Feedback form and help center
 
-**For gym staff (admin panel)**
-- Manage members, memberships and sessions
-- Post announcements
-- Manage the merchandise catalogue
-- Review feedback and contact requests
-- See an overview of the gym on the admin dashboard
+### Admin
+
+- Member, membership and session management
+- Announcements
+- Merchandise catalogue
+- Feedback and contact requests
+- Dashboard overview
 
 ## Tech stack
 
@@ -33,33 +35,53 @@ Running a campus gym means handling members, memberships, session bookings, anno
 |---|---|
 | Frontend | React 19, Vite, React Router, Framer Motion |
 | Backend | Supabase (PostgreSQL, Auth with Google OAuth, Edge Functions) |
-| Payments | Billplz (create-bill and payment callback Edge Functions) |
+| Payments | Billplz |
 | Email | Resend (SMTP) |
 | AI | Google Gemini 2.5 Flash |
 | Hosting | Vercel |
 
-## Run it locally
+## Getting started
 
-```bash
-npm install
-# create a .env file with your own Supabase project values:
-# VITE_SUPABASE_URL=...
-# VITE_SUPABASE_ANON_KEY=...
-npm run dev
-```
+### Prerequisites
 
-## Background
+- Node.js 20 or later
+- A Supabase project
 
-I wrote a formal proposal for the app and pitched it to APU management, including the Enterprise and Innovation office.
+### Installation
 
-## Room for further development
+1. Clone the repository and install dependencies:
+
+   ```bash
+   git clone https://github.com/davidsosthenes053-cmyk/APUgymhub.git
+   cd APUgymhub
+   npm install
+   ```
+
+2. Copy `.env.example` to `.env` and add your Supabase project URL and anon key.
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+### Environment variables
+
+| Variable | Description |
+|---|---|
+| `VITE_SUPABASE_URL` | Your Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Your Supabase anon (public) key |
+
+Payments and PowerAI run as Supabase Edge Functions and need these secrets set in Supabase: `BILLPLZ_SECRET_KEY`, `BILLPLZ_COLLECTION_ID`, `BILLPLZ_XSIGNATURE_KEY`, `BILLPLZ_BASE_URL` and `GEMINI_API_KEY`.
+
+## Future improvements
 
 - QR code check-in at the gym entrance
-- Live gym occupancy so students can see how busy it is before they go
-- Trainer accounts with their own schedules and client lists
-- Push or email reminders for booked sessions
+- Live gym occupancy
+- Trainer accounts with their own schedules and clients
+- Reminders for booked sessions
 - Automated tests for booking and payment flows
 
 ## Author
 
-Built by David Sosthenes Nyakia: design, development and deployment.
+David Sosthenes Nyakia ([GitHub](https://github.com/davidsosthenes053-cmyk))
