@@ -36,8 +36,8 @@ function monthLabel(key) {
 export default function AdminAnalytics() {
   const [sessions, setSessions] = useState([])
   const [loading, setLoading] = useState(true)
-  const [range, setRange] = useState('3m')          // '30d' | '3m' | '6m'
-  const [granularity, setGranularity] = useState('weekly') // 'daily' | 'weekly' | 'monthly'
+  const [range, setRange] = useState('3m')
+  const [granularity, setGranularity] = useState('weekly')
 
   useEffect(() => { load() }, [range])
 
@@ -61,7 +61,6 @@ export default function AdminAnalytics() {
   const cap = s => Number(s.max_capacity ?? s.capacity ?? 30)
   const att = s => Number(s.current_bookings ?? 0)
 
-  // ── Peak by hour (slot) ──
   const byHour = useMemo(() => {
     const map = {}
     SLOT_ORDER.forEach(t => { map[t] = { booked: 0, capacity: 0 } })
@@ -78,7 +77,6 @@ export default function AdminAnalytics() {
     }))
   }, [sessions])
 
-  // ── Peak by weekday ──
   const byDay = useMemo(() => {
     const map = {}
     DAYS.forEach(d => { map[d] = 0 })
@@ -89,7 +87,6 @@ export default function AdminAnalytics() {
     return DAYS.map(d => ({ label: d, booked: map[d] }))
   }, [sessions])
 
-  // ── Attendance over time ──
   const overTime = useMemo(() => {
     const map = {}
     sessions.forEach(s => {
@@ -103,7 +100,6 @@ export default function AdminAnalytics() {
     return Object.keys(map).sort().map(k => map[k])
   }, [sessions, granularity])
 
-  // ── Summary ──
   const totalAttendance = sessions.reduce((t, s) => t + att(s), 0)
   const busiestSlot = [...byHour].sort((a, b) => b.booked - a.booked)[0]
   const busiestDay = [...byDay].sort((a, b) => b.booked - a.booked)[0]
@@ -136,7 +132,6 @@ export default function AdminAnalytics() {
         </div>
       ) : (
         <>
-          {/* Summary cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 14, marginBottom: 24 }}>
             <Stat label="Total Attendance" value={totalAttendance} sub="check-ins booked" color="#22c55e" />
             <Stat label="Busiest Time" value={busiestSlot?.label ?? '—'} sub={`${busiestSlot?.booked ?? 0} bookings`} color={PURPLE} />
@@ -144,19 +139,16 @@ export default function AdminAnalytics() {
             <Stat label="Avg Fill Rate" value={`${avgFill}%`} sub="of capacity used" color="#3b82f6" />
           </div>
 
-          {/* Peak times by hour */}
           <div style={{ ...card, marginBottom: 18 }}>
             <h3 style={chartTitle}>Peak Times — Busiest Hours</h3>
             <VBars data={byHour} valueKey="booked" color={PURPLE} />
           </div>
 
-          {/* Peak by weekday */}
           <div style={{ ...card, marginBottom: 18 }}>
             <h3 style={chartTitle}>Busiest Days of the Week</h3>
             <VBars data={byDay} valueKey="booked" color="#f59e0b" />
           </div>
 
-          {/* Attendance over time */}
           <div style={{ ...card, marginBottom: 18 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
               <h3 style={{ ...chartTitle, margin: 0 }}>Attendance Over Time</h3>
@@ -173,7 +165,6 @@ export default function AdminAnalytics() {
             <VBars data={overTime} valueKey="booked" color="#22c55e" scroll />
           </div>
 
-          {/* Fill rate per slot */}
           <div style={card}>
             <h3 style={chartTitle}>Per-Session Fill Rate</h3>
             <p style={{ color: '#888', fontSize: 12, margin: '0 0 16px' }}>How full each time slot gets on average (of 30 spaces).</p>

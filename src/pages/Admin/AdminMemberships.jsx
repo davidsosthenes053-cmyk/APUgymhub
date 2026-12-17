@@ -34,7 +34,6 @@ export default function AdminMemberships() {
     <div style={{ maxWidth: 1000, margin: '0 auto' }}>
       <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 20 }}>Memberships</h1>
 
-      {/* Summary */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 16, marginBottom: 24 }}>
         {[
           { label: 'Monthly Revenue', value: `RM ${monthlyRevenue}`, color: '#16a34a' },
@@ -52,7 +51,6 @@ export default function AdminMemberships() {
         ))}
       </div>
 
-      {/* Filter */}
       <div style={{ display: 'flex', gap: 10, marginBottom: 20, flexWrap: 'wrap' }}>
         {['all', 'free', 'premium', 'elite'].map(f => (
           <button key={f} onClick={() => setFilter(f)} style={{
@@ -67,7 +65,6 @@ export default function AdminMemberships() {
         ))}
       </div>
 
-      {/* Table */}
       <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.06)', overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620 }}>
           <thead>

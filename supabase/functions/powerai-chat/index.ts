@@ -6,12 +6,11 @@ const corsHeaders = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
-// ---- Limits (tune these anytime) ----
-const PER_MINUTE_LIMIT = 8       // max messages per user per minute
-const PER_DAY_USER_LIMIT = 60    // max messages per user per day
-const GLOBAL_DAY_LIMIT = 1500    // hard ceiling on total calls/day (bill protection)
-const MAX_MESSAGES = 30          // only keep the last N messages for context
-const MAX_TOTAL_CHARS = 8000     // reject oversized payloads
+const PER_MINUTE_LIMIT = 8
+const PER_DAY_USER_LIMIT = 60
+const GLOBAL_DAY_LIMIT = 1500
+const MAX_MESSAGES = 30
+const MAX_TOTAL_CHARS = 8000
 
 function json(obj: unknown, status = 200) {
   return new Response(JSON.stringify(obj), {
@@ -28,7 +27,6 @@ Deno.serve(async (req) => {
     const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!
     const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
-    // 1) AUTH — who is calling? Reject anyone not signed in.
     const authHeader = req.headers.get('Authorization') ?? ''
     const userClient = createClient(SUPABASE_URL, ANON_KEY, {
       global: { headers: { Authorization: authHeader } },
@@ -36,10 +34,8 @@ Deno.serve(async (req) => {
     const { data: { user } } = await userClient.auth.getUser()
     if (!user) return json({ reply: 'Please sign in to use PowerAI.' }, 401)
 
-    // service-role client for usage tracking + trusted profile lookups (bypasses RLS)
     const admin = createClient(SUPABASE_URL, SERVICE_KEY)
 
-    // 2) RATE LIMITS
     const now = Date.now()
     const oneMinAgo = new Date(now - 60_000).toISOString()
     const dayAgo = new Date(now - 86_400_000).toISOString()
@@ -57,7 +53,6 @@ Deno.serve(async (req) => {
     if ((globalDay ?? 0) >= GLOBAL_DAY_LIMIT)
       return json({ reply: 'PowerAI is very busy right now. Please try again later.' }, 429)
 
-    // 3) VALIDATE INPUT
     const body = await req.json()
     let messages = body?.messages
     if (!Array.isArray(messages) || messages.length === 0)
@@ -72,7 +67,6 @@ Deno.serve(async (req) => {
     if (totalChars > MAX_TOTAL_CHARS)
       return json({ reply: 'That message is too long. Please shorten it and try again.' }, 400)
 
-    // 4) DERIVE TIER/NAME/GOAL SERVER-SIDE — never trust the client for premium status
     const { data: profile } = await admin.from('profiles')
       .select('full_name, fitness_goal').eq('id', user.id).maybeSingle()
     const { data: membership } = await admin.from('user_memberships')
@@ -84,11 +78,8 @@ Deno.serve(async (req) => {
     const name = profile?.full_name ?? 'Member'
     const goal = profile?.fitness_goal?.replace('_', ' ') ?? 'not set'
 
-    // 5) LOG THIS CALL (counts toward the limits above; logging before the API call
-    //    means even failed/abandoned calls count, which blocks retry-spam)
     await admin.from('ai_usage').insert({ user_id: user.id })
 
-    // 6) BUILD PROMPT + CALL GEMINI
     const systemPrompt = `You are PowerAI, the smart gym assistant for APUGymHub — a gym management app at Asia Pacific University (APU) in Malaysia.
 
 You help members with booking sessions (9:30 AM to 9:30 PM, 2-hour slots, max 30 people), navigating the app (Dashboard, Booking, Tracker, Programs, Nutrition, Feedback, Profile, Store), gym rules and etiquette, equipment guidance, and reporting faulty equipment (point them to the Report Equipment tab).

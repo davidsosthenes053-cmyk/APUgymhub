@@ -23,7 +23,7 @@ export default function Merchandise() {
   const [loading, setLoading] = useState(true)
   const [category, setCategory] = useState('all')
 
-  const [cart, setCart] = useState([]) // [{ item, quantity }]
+  const [cart, setCart] = useState([])
   const [showCheckout, setShowCheckout] = useState(false)
   const [confirmation, setConfirmation] = useState(null)
   const [toast, setToast] = useState(null)
@@ -99,7 +99,6 @@ export default function Merchandise() {
     <div style={{ maxWidth: 1080, margin: '0 auto', padding: '0 16px', position: 'relative' }}>
       {toast && <div style={toastStyle}>{toast}</div>}
 
-      {/* Coming Soon overlay — real store sits blurred behind this during launch trial */}
       <div style={{
         position: 'absolute', inset: 0, zIndex: 50,
         display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 120,

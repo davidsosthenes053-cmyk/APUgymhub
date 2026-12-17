@@ -9,7 +9,6 @@ Deno.serve(async (req) => {
     const paidAt = params.get('billplz[paid_at]') ?? ''
     const xSignature = params.get('x_signature') ?? ''
 
-    // Verify: billplz keys sorted ascending, each "key+value", joined by "|", HMAC-SHA256
     const source = [`id${id}`, `paid${paid}`, `paid_at${paidAt}`].join('|')
     const expected = createHmac('sha256', Deno.env.get('BILLPLZ_XSIGNATURE_KEY') ?? '')
       .update(source).digest('hex')

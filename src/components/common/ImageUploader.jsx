@@ -12,7 +12,7 @@ export default function ImageUploader({ urls, setUrls, folder = 'misc' }) {
   async function handleFiles(e) {
     setErr('')
     const files = Array.from(e.target.files ?? [])
-    e.target.value = '' // allow re-selecting same file
+    e.target.value = ''
     if (!files.length) return
 
     if (urls.length + files.length > MAX_FILES) {

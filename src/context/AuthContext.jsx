@@ -42,7 +42,6 @@ export function AuthProvider({ children }) {
   }
 
   useEffect(() => {
-    // Get existing session first
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
         setUser(session.user)
@@ -52,7 +51,6 @@ export function AuthProvider({ children }) {
       }
     })
 
-    // Then listen for future auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === 'SIGNED_IN' && session?.user) {
         setUser(session.user)
@@ -63,7 +61,6 @@ export function AuthProvider({ children }) {
         setTier('free')
         setActiveProgram(null)
       } else if (event === 'TOKEN_REFRESHED' && session?.user) {
-        // Token refresh — re-fetch active program in case it changed
         await loadActiveProgram(session.user.id)
       }
     })

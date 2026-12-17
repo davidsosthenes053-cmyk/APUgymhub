@@ -75,7 +75,6 @@ export default function AdminMerchandise() {
   return (
     <div style={{ maxWidth: 920, margin: '0 auto', position: 'relative', minHeight: '70vh' }}>
 
-      {/* Coming Soon overlay — admin store sits blurred behind this during launch trial */}
       <div style={{
         position: 'absolute', inset: 0, zIndex: 50,
         display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 120,

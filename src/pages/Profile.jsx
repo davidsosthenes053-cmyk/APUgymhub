@@ -41,7 +41,6 @@ export default function Profile() {
     fitness_goal: profile?.fitness_goal ?? '',
   })
 
-  // ---- Change password state ----
   const [showPwForm, setShowPwForm] = useState(false)
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' })
   const [pwError, setPwError] = useState('')
@@ -69,7 +68,6 @@ export default function Profile() {
 
     setPwSaving(true)
 
-    // Step 1: verify the current password by re-authenticating
     const { error: signInErr } = await supabase.auth.signInWithPassword({
       email: user?.email ?? profile?.email,
       password: pw.current,
@@ -79,7 +77,6 @@ export default function Profile() {
       return setPwError('Your current password is incorrect.')
     }
 
-    // Step 2: update to the new password
     const { error: updateErr } = await supabase.auth.updateUser({ password: pw.next })
     setPwSaving(false)
     if (updateErr) {
@@ -179,7 +176,6 @@ export default function Profile() {
         )}
       </div>
 
-      {/* ---- Change Password ---- */}
       <div style={{ ...card, marginBottom: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: showPwForm ? 16 : 0 }}>
           <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0 }}>Password</h2>

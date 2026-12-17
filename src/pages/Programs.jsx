@@ -166,7 +166,6 @@ export default function Programs() {
     : 'U'
   const maxGoals = tier === 'elite' ? 6 : tier === 'premium' ? 3 : 2
 
-  // Load exercises and completions whenever activeProgram changes
   useEffect(() => {
     if (!activeProgram) return
     loadActiveProgramExercises()
@@ -455,7 +454,6 @@ export default function Programs() {
   const allDone = activeProgramExercises.length > 0 &&
     activeProgramExercises.every(ex => completedExercises.includes(ex.id))
 
-  // ── ONBOARDING ───────────────────────────────────────────────
   if (showOnboarding) {
     const q = ONBOARDING_QUESTIONS[onboardingStep]
     const isLast = onboardingStep === ONBOARDING_QUESTIONS.length - 1
@@ -538,7 +536,6 @@ export default function Programs() {
     )
   }
 
-  // ── ACTIVE PROGRAM ───────────────────────────────────────────
   if (activeProgram) {
     const prog = activeProgram?.training_programs
     const currentWeek = activeProgram.current_week ?? 1
@@ -692,7 +689,6 @@ export default function Programs() {
     )
   }
 
-  // ── BROWSE PROGRAMS ──────────────────────────────────────────
   return (
     <div style={{ maxWidth: 1080, margin: '0 auto', padding: '24px 16px' }}>
       {toast && <div style={toastStyle}>{toast}</div>}

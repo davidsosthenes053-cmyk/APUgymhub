@@ -31,7 +31,6 @@ export default function AdminAnnouncements() {
   }
 
   async function deleteAnnouncement(a) {
-    // remove attached photos from storage so we don't leave orphaned files
     if (a.image_urls?.length > 0) {
       const paths = a.image_urls
         .map(u => {

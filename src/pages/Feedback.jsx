@@ -40,7 +40,6 @@ export default function Feedback() {
   async function handleDelete(f) {
     setDeletingId(f.id)
 
-    // remove any attached photos from storage so we don't leave orphaned files
     if (f.image_urls?.length > 0) {
       const paths = f.image_urls
         .map(u => {

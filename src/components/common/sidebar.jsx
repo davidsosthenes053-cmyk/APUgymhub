@@ -69,7 +69,6 @@ export default function Sidebar() {
 
   
 
-  // ── DESKTOP ──
   if (!isMobile) {
     return (
       <div style={{
@@ -84,7 +83,6 @@ export default function Sidebar() {
     )
   }
 
-  // ── MOBILE ──
   return (
     <>
       <div style={{
@@ -97,13 +95,11 @@ export default function Sidebar() {
         <div style={{ width: 30, height: 30, borderRadius: '50%', background: tierColor + '33', color: tierColor, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700 }}>{initials}</div>
       </div>
 
-      {/* Backdrop */}
       <div onClick={() => setOpen(false)} style={{
         position: 'fixed', inset: 0, zIndex: 950, background: 'rgba(0,0,0,0.5)',
         opacity: open ? 1 : 0, pointerEvents: open ? 'auto' : 'none', transition: 'opacity 0.25s',
       }} />
 
-      {/* Drawer */}
       <div style={{
         position: 'fixed', top: 0, left: 0, bottom: 0, width: 264, zIndex: 960,
         background: colors.charcoal, color: '#fff', display: 'flex', flexDirection: 'column',

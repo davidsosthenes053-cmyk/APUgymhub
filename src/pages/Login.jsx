@@ -86,7 +86,6 @@ export default function Login() {
       setError(oauthError.message)
       setGoogleLoading(false)
     }
-    // On success the browser redirects to Google, so no further code runs here.
   }
 
   const handleForgotPassword = async () => {

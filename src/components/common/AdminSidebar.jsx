@@ -66,7 +66,6 @@ export default function AdminSidebar() {
     </div>
   )
 
-  // ── DESKTOP ──
   if (!isMobile) {
     return (
       <div style={{
@@ -81,7 +80,6 @@ export default function AdminSidebar() {
     )
   }
 
-  // ── MOBILE ──
   return (
     <>
       <div style={{

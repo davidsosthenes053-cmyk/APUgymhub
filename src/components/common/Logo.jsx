@@ -6,7 +6,6 @@ export default function Logo({ size = 40, showText = true, onDark = false, tagli
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.3 }}>
       <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="APUGymHub logo" style={{ flexShrink: 0 }}>
         <rect width="100" height="100" rx="25" fill={colors.charcoal} />
-        {/* dumbbell */}
         <rect x="28" y="44.5" width="44" height="11" rx="3" fill={colors.orange} />
         <rect x="20" y="35" width="10" height="30" rx="3" fill={colors.orange} />
         <rect x="70" y="35" width="10" height="30" rx="3" fill={colors.orange} />

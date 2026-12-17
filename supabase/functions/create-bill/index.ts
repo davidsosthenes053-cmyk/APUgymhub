@@ -14,7 +14,6 @@ Deno.serve(async (req) => {
   try {
     const { tier, redirectOrigin } = await req.json()
 
-    // Who is calling — verified from their login token
     const userClient = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_ANON_KEY')!,
@@ -23,7 +22,6 @@ Deno.serve(async (req) => {
     const { data: { user } } = await userClient.auth.getUser()
     if (!user) return json({ error: 'Not authenticated' }, 401)
 
-    // Trusted client for DB + plan lookup
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
 
     const { data: plan } = await admin.from('membership_plans').select('*').eq('tier', tier).maybeSingle()
@@ -31,11 +29,11 @@ Deno.serve(async (req) => {
 
     const { data: profile } = await admin.from('profiles').select('full_name').eq('id', user.id).maybeSingle()
 
-    const amountSen = Math.round(Number(plan.price) * 100)             // Billplz amount is in sen
+    const amountSen = Math.round(Number(plan.price) * 100)
     const base = Deno.env.get('BILLPLZ_BASE_URL') ?? 'https://www.billplz-sandbox.com'
     const callbackUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/billplz-callback`
     const redirectUrl = `${redirectOrigin}/profile?payment=processing`
-    const basicAuth = btoa(`${Deno.env.get('BILLPLZ_SECRET_KEY')}:`)  // secret key as username, blank password
+    const basicAuth = btoa(`${Deno.env.get('BILLPLZ_SECRET_KEY')}:`)
 
     const form = new URLSearchParams({
       collection_id: Deno.env.get('BILLPLZ_COLLECTION_ID') ?? '',

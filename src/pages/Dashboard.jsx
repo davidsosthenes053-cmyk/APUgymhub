@@ -63,7 +63,6 @@ export default function Dashboard() {
   return (
     <div style={{ maxWidth: 900, margin: '0 auto' }}>
 
-      {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ fontSize: 26, fontWeight: 800, margin: 0 }}>
@@ -80,7 +79,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Stats */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 16, marginBottom: 28 }}>
         {stats.map(stat => (
           <div key={stat.label} style={statCard}>
@@ -90,7 +88,6 @@ export default function Dashboard() {
         ))}
       </div>
 
-      {/* Upcoming Bookings */}
       <div style={card}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 10 }}>
           <h2 style={{ fontSize: 17, fontWeight: 700, margin: 0 }}>Upcoming Sessions</h2>
@@ -123,7 +120,6 @@ export default function Dashboard() {
         )}
       </div>
 
-      {/* Freemium upsell if not premium */}
       {!isPremium && (
         <div style={{
           ...card, background: colors.charcoal, color: '#fff', marginTop: 20,

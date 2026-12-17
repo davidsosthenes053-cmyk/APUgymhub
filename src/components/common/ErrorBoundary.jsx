@@ -11,12 +11,10 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    // Log for your own debugging; users never see this.
     console.error('App crashed:', error, info)
   }
 
   handleReload = () => {
-    // Clear the error and reload fresh
     window.location.reload()
   }
 

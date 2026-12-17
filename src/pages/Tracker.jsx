@@ -80,7 +80,6 @@ export default function Tracker() {
   const bmi = latestWeight && heightM ? +(latestWeight / (heightM * heightM)).toFixed(1) : null
   const bmiData = bmi ? bmiInfo(bmi) : null
 
-  // Attendance aggregation (past sessions only, 3 months)
   const attendance = useMemo(() => {
     const today = ymd(new Date())
     const past = bookings.filter(b => b.gym_sessions && b.gym_sessions.session_date <= today)
@@ -95,7 +94,6 @@ export default function Tracker() {
     return { total: past.length, series: Object.keys(map).sort().map(k => map[k]) }
   }, [bookings, attView])
 
-  // Weight trend
   const weightSeries = weights.map(w => ({ label: shortDate(w.logged_on), value: Number(w.weight_kg) }))
 
   if (!profile) return null
@@ -113,7 +111,6 @@ export default function Tracker() {
 
       {loading ? <p style={{ color: '#aaa' }}>Loading your progress...</p> : (
         <>
-          {/* BMI */}
           <BmiCard
             bmi={bmi} bmiData={bmiData} latestWeight={latestWeight} heightM={heightM}
             weightSeries={weightSeries} navigate={navigate}
@@ -124,7 +121,6 @@ export default function Tracker() {
             }}
           />
 
-          {/* Attendance */}
           <div style={{ ...card, marginBottom: 18 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
               <div>
@@ -141,7 +137,6 @@ export default function Tracker() {
               <Empty icon="📅" text="No attended sessions yet. Book a session to start building your history." />}
           </div>
 
-          {/* Program correlation */}
           {activeProgram && (
             <div style={{ ...card, marginBottom: 18, display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{ fontSize: 30 }}>🎯</div>
@@ -154,7 +149,6 @@ export default function Tracker() {
             </div>
           )}
 
-          {/* Goal-specific */}
           {!mode ? (
             <div style={card}>
               <Empty icon="🎯" text="Set your fitness goal in your profile to unlock personalised tracking — strength, cardio, or calories." />
