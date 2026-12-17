@@ -14,8 +14,10 @@ APU GymHub handles the day-to-day running of a campus gym: members, memberships,
 
 - Sign up and log in with email or Google, with password reset
 - Session booking
+- Workout tracker and training programs
 - Gym announcements
 - Merchandise store
+- PowerAI fitness assistant (Gemini)
 - Feedback form and help center
 
 ### Admin
@@ -31,7 +33,8 @@ APU GymHub handles the day-to-day running of a campus gym: members, memberships,
 | Layer | Tools |
 |---|---|
 | Frontend | React 19, Vite, React Router, Framer Motion |
-| Backend | Supabase (PostgreSQL, Auth with Google OAuth) |
+| Backend | Supabase (PostgreSQL, Auth with Google OAuth, Edge Functions) |
+| AI | Google Gemini 2.5 Flash |
 | Hosting | Vercel |
 
 ## Getting started
@@ -66,10 +69,10 @@ APU GymHub handles the day-to-day running of a campus gym: members, memberships,
 | `VITE_SUPABASE_URL` | Your Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Your Supabase anon (public) key |
 
+PowerAI runs as a Supabase Edge Function and needs the `GEMINI_API_KEY` secret set in Supabase.
+
 ## Future improvements
 
-- Workout tracker and training programs
-- PowerAI fitness assistant (Gemini)
 - QR code check-in at the gym entrance
 - Live gym occupancy
 - Trainer accounts with their own schedules and clients
